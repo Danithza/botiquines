@@ -1,0 +1,233 @@
+/* ==== NAVBAR GENERAL ==== */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #1565c0;
+    color: #fff;
+    padding: 12px 24px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* ==== LOGO Y TÍTULO ==== */
+.navbar-brand {
+    display: flex;
+    align-items: center;
+}
+
+.navbar-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: inherit;
+}
+
+.logo {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    object-fit: cover;
+    border: 2px solid #fff;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.navbar-title {
+    font-size: 1.2rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* ==== BOTÓN HAMBURGUESA - SIEMPRE VISIBLE ==== */
+.navbar-toggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    padding: 10px 16px;
+    background: rgba(255, 255, 255, 0.15);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 6px;
+    color: #fff;
+    font-weight: 500;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+}
+
+.navbar-toggle:hover {
+    background: rgba(255, 255, 255, 0.25);
+    border-color: rgba(255, 255, 255, 0.6);
+    transform: translateY(-2px);
+}
+
+.navbar-toggle.active {
+    background: rgba(255, 255, 255, 0.3);
+    border-color: rgba(255, 255, 255, 0.8);
+}
+
+.navbar-toggle span {
+    font-weight: 600;
+}
+
+/* Ícono hamburguesa */
+.navbar-toggle::before {
+    content: '☰';
+    font-size: 1.1rem;
+    font-weight: bold;
+}
+
+.navbar-toggle.active::before {
+    content: '✕';
+}
+
+/* ==== MENÚ DE NAVEGACIÓN (OCULTO POR DEFECTO) ==== */
+.navbar-menu {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    width: 280px;
+    background-color: #1565c0;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 0;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    display: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    border-left: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 0 0 0 8px;
+}
+
+/* Mostrar menú cuando está activo */
+.navbar-menu.active {
+    display: flex;
+    animation: slideDown 0.3s ease;
+}
+
+/* Animación de deslizamiento */
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px) translateX(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) translateX(0);
+    }
+}
+
+/* ==== LINKS DE VISTAS ==== */
+.navbar-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+}
+
+.navbar-links li {
+    width: 100%;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.navbar-links li:last-child {
+    border-bottom: none;
+}
+
+.navbar-links li a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    padding: 15px 20px;
+    display: block;
+    font-size: 0.95rem;
+}
+
+.navbar-links li a:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+    padding-left: 25px;
+}
+
+/* ==== BOTÓN SALIR ==== */
+.btn-logout {
+    background-color: #d32f2f;
+    color: #fff;
+    text-decoration: none;
+    padding: 15px 20px;
+    border-radius: 0;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+    font-weight: 500;
+    display: block;
+    text-align: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.btn-logout:hover {
+    background-color: #b71c1c;
+    padding-left: 25px;
+}
+
+/* ==== RESPONSIVO (PARA MÓVILES MÁS PEQUEÑOS) ==== */
+@media (max-width: 480px) {
+    .navbar {
+        padding: 10px 15px;
+    }
+    
+    .navbar-title {
+        font-size: 1rem;
+    }
+    
+    .logo {
+        width: 35px;
+        height: 35px;
+    }
+    
+    .navbar-toggle {
+        padding: 8px 12px;
+        font-size: 0.85rem;
+    }
+    
+    .navbar-menu {
+        width: 250px;
+    }
+    
+    .navbar-links li a {
+        padding: 12px 15px;
+        font-size: 0.9rem;
+    }
+    
+    .btn-logout {
+        padding: 12px 15px;
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 360px) {
+    .navbar {
+        padding: 8px 12px;
+    }
+    
+    .navbar-title {
+        font-size: 0.9rem;
+    }
+    
+    .logo {
+        width: 30px;
+        height: 30px;
+    }
+    
+    .navbar-toggle {
+        padding: 6px 10px;
+        font-size: 0.8rem;
+    }
+    
+    .navbar-menu {
+        width: 220px;
+    }
+}

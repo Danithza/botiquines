@@ -1,0 +1,154 @@
+/* ======== Modal general ======== */
+.modal {
+  display: none; /* Oculto por defecto */
+  position: fixed;
+  z-index: 999;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(3px);
+  animation: fadeIn 0.3s ease;
+}
+
+/* Animación de aparición */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* ======== Contenedor del contenido ======== */
+.modal-content {
+  background: #fff;
+  margin: 5% auto;
+  padding: 25px 35px;
+  border-radius: 15px;
+  width: 90%;
+  max-width: 600px;
+  box-shadow: 0 4px 25px rgba(0, 0, 0, 0.2);
+  position: relative;
+  animation: slideUp 0.3s ease;
+}
+
+/* Animación de subida */
+@keyframes slideUp {
+  from { transform: translateY(50px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+/* ======== Cerrar (X) ======== */
+.close {
+  color: #333;
+  font-size: 28px;
+  font-weight: bold;
+  position: absolute;
+  right: 15px;
+  top: 10px;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+.close:hover {
+  color: #e74c3c;
+}
+
+/* ======== Título ======== */
+.modal-content h2 {
+  margin-bottom: 20px;
+  text-align: center;
+  font-size: 1.6rem;
+  color: #333;
+  border-bottom: 2px solid #0078d7;
+  padding-bottom: 10px;
+}
+
+/* ======== Formularios ======== */
+.form-group {
+  margin-bottom: 15px;
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  font-weight: 600;
+  margin-bottom: 5px;
+  color: #333;
+}
+
+.form-group input[type="text"],
+.form-group input[type="date"],
+.form-group select,
+.form-group textarea {
+  padding: 8px 10px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: #0078d7;
+  box-shadow: 0 0 5px rgba(0, 120, 215, 0.3);
+}
+
+/* Textarea */
+textarea {
+  resize: vertical;
+  min-height: 70px;
+}
+
+/* ======== Botones ======== */
+.form-buttons {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+}
+
+.btn-guardar,
+.btn-cancelar {
+  flex: 1;
+  margin: 0 5px;
+  padding: 10px;
+  font-size: 15px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+}
+
+.btn-guardar {
+  background-color: #0078d7;
+  color: white;
+}
+.btn-guardar:hover {
+  background-color: #005fa3;
+  transform: scale(1.02);
+}
+
+.btn-cancelar {
+  background-color: #ccc;
+  color: #333;
+}
+.btn-cancelar:hover {
+  background-color: #bbb;
+  transform: scale(1.02);
+}
+
+/* ======== Adaptabilidad ======== */
+@media (max-width: 480px) {
+  .modal-content {
+    padding: 20px;
+  }
+
+  .form-buttons {
+    flex-direction: column;
+  }
+
+  .btn-guardar, .btn-cancelar {
+    margin: 5px 0;
+  }
+}
