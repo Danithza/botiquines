@@ -38,8 +38,6 @@ function diasPorVencer($fechaVencimiento) {
   <div class="container">
     <div class="header-section">
       <h1>Extintores - Área Administrativa</h1>
-      
-      <!-- Responsable general -->
       <div class="responsable-section">
         <h3>Responsable del Área: 
           <span class="responsable-nombre">
@@ -58,10 +56,11 @@ function diasPorVencer($fechaVencimiento) {
       </div>
     </div>
 
-    <!-- Incluir componente modal -->
+    <!-- Modales -->
     <?php include __DIR__ . '/../components/modal_extintor.php'; ?>
+    <?php include __DIR__ . '/../components/modal_extintor_editar.php'; ?>
 
-    <!-- Tabla de extintores -->
+    <!-- Tabla -->
     <div class="table-section">
       <h2>Lista de Extintores</h2>
       <div class="table-container">
@@ -83,39 +82,29 @@ function diasPorVencer($fechaVencimiento) {
           <tbody>
             <?php foreach ($extintores as $ex): ?>
               <tr>
-                <td data-label="Item"><?= htmlspecialchars($ex['item']) ?></td>
-                <td data-label="Ubicación"><?= htmlspecialchars(array_column($ubicaciones, 'nombre', 'id')[$ex['ubicacion_id']] ?? '—') ?></td>
-                <td data-label="Tipo"><?= htmlspecialchars(array_column($tipos, 'nombre', 'id')[$ex['extintor_tipo_id']] ?? '—') ?></td>
-                <td data-label="Recargado">
+                <td><?= htmlspecialchars($ex['item']) ?></td>
+                <td><?= htmlspecialchars(array_column($ubicaciones, 'nombre', 'id')[$ex['ubicacion_id']] ?? '—') ?></td>
+                <td><?= htmlspecialchars(array_column($tipos, 'nombre', 'id')[$ex['extintor_tipo_id']] ?? '—') ?></td>
+                <td>
                   <span class="badge <?= $ex['recargado'] == 1 ? 'badge-success' : 'badge-danger' ?>">
                     <?= $ex['recargado'] == 1 ? 'Sí' : 'No' ?>
                   </span>
                 </td>
-                <td data-label="Fecha Recarga"><?= htmlspecialchars($ex['fecha_recarga']) ?></td>
-                <td data-label="Vencimiento"><?= htmlspecialchars($ex['fecha_vencimiento']) ?></td>
-                <td data-label="Días por Vencer">
+                <td><?= htmlspecialchars($ex['fecha_recarga']) ?></td>
+                <td><?= htmlspecialchars($ex['fecha_vencimiento']) ?></td>
+                <td>
                   <?php
                     $dias = diasPorVencer($ex['fecha_vencimiento']);
-                    $color = $dias < 0 ? 'red' : ($dias <= 30 ? 'orange' : 'green');
                     $badgeClass = $dias < 0 ? 'badge-danger' : ($dias <= 30 ? 'badge-warning' : 'badge-success');
                     echo "<span class='badge $badgeClass'>$dias días</span>";
                   ?>
                 </td>
-                <td data-label="Estado">
-                  <span class="badge badge-info"><?= htmlspecialchars($ex['estado']) ?></span>
-                </td>
-                <td data-label="Observaciones" class="observaciones-cell">
-                  <?= !empty($ex['observaciones']) ? 
-                    '<span class="observaciones-text" title="' . htmlspecialchars($ex['observaciones']) . '">' . 
-                    (strlen($ex['observaciones']) > 30 ? substr($ex['observaciones'], 0, 30) . '...' : $ex['observaciones']) . 
-                    '</span>' : 
-                    '—' ?>
-                </td>
-                <td data-label="Acciones" class="actions-cell">
+                <td><span class="badge badge-info"><?= htmlspecialchars($ex['estado']) ?></span></td>
+                <td><?= htmlspecialchars($ex['observaciones'] ?? '—') ?></td>
+                <td class="actions-cell">
                   <div class="action-buttons-small">
                     <button 
-                      class="btn-editar" 
-                      type="button"
+                      class="btn-editar"
                       data-id="<?= $ex['id'] ?>"
                       data-item="<?= htmlspecialchars($ex['item'], ENT_QUOTES) ?>"
                       data-ubicacion_id="<?= $ex['ubicacion_id'] ?>"
